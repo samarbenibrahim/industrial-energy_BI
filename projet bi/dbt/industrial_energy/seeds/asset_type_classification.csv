@@ -1,0 +1,16 @@
+asset_type,asset_family,meter_role
+Press_Main,Production_Press,end_use_load
+Press_Drive,Production_Press,end_use_load
+Press_Heating,Production_Press,end_use_load
+Press_IntegratedAutomationCell,Production_Press,end_use_load
+ProcessMixing,Production_Process,end_use_load
+Automation_Robot,Production_Process,end_use_load
+Automation_Handling,Production_Process,end_use_load
+Utilities,Utilities,end_use_load
+CompressedAir,Utilities,end_use_load
+HVAC_AHU,HVAC,end_use_load
+HVAC_AirExtraction,HVAC,end_use_load
+HVAC_HeatPump,HVAC,end_use_load
+Electrical_Distribution,Electrical,distribution_board
+Electrical_GridImport,Electrical,grid_import
+Electrical_PVGeneration,Electrical,pv_generation

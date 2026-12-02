@@ -1,0 +1,9 @@
+# Couche RAW : tables remplies par pipeline/to_warehouse.py (1 événement CDC JSON par ligne)
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: assets
+      - name: meter_quality_log
+      - name: energy_measurements

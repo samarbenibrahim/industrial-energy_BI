@@ -1,0 +1,21 @@
+# Connexions dbt, sans mot de passe dans le fichier (tout vient des variables d'environnement / .env)
+#   dbt build --profiles-dir . --target snowflake   (production)
+#   dbt build --profiles-dir . --target duckdb      (local)
+industrial_energy:
+  target: "{{ env_var('DBT_TARGET', 'duckdb') }}"
+  outputs:
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not_configured') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'not_configured') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', '') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'ENERGY_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'INDUSTRIAL_ENERGY') }}"
+      schema: BUSINESS_READY
+      threads: 4
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../../data/warehouse/industrial_energy.duckdb') }}"
+      schema: business_ready
+      threads: 4

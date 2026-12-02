@@ -1,0 +1,122 @@
+[
+  {
+    "check": "source_vs_postgres_rows",
+    "expected": 4103703,
+    "actual": 4103703,
+    "ok": true
+  },
+  {
+    "check": "source_vs_postgres_energy_all_kwh",
+    "expected": 2958571.204304112,
+    "actual": 2958571.2043041512,
+    "ok": true
+  },
+  {
+    "check": "s3_vs_raw_records_assets",
+    "expected": 43,
+    "actual": 43,
+    "ok": true
+  },
+  {
+    "check": "s3_vs_raw_records_meter_quality_log",
+    "expected": 24,
+    "actual": 24,
+    "ok": true
+  },
+  {
+    "check": "s3_vs_raw_records_energy_measurements",
+    "expected": 4103703,
+    "actual": 4103703,
+    "ok": true
+  },
+  {
+    "check": "postgres_vs_cleaned_rows",
+    "expected": 4103703,
+    "actual": 4103703,
+    "ok": true
+  },
+  {
+    "check": "postgres_vs_cleaned_assets",
+    "expected": 43,
+    "actual": 43,
+    "ok": true
+  },
+  {
+    "check": "postgres_vs_cleaned_energy_all_kwh",
+    "expected": 2958571.2043041512,
+    "actual": 2958571.204304117,
+    "ok": true
+  },
+  {
+    "check": "cleaned_vs_fact_energy_kwh",
+    "expected": 2958571.2043041512,
+    "actual": 2958571.2043041126,
+    "ok": true
+  },
+  {
+    "check": "site_vs_assets_end_use_kwh",
+    "expected": 1331455.7546074532,
+    "actual": 1331455.7546074544,
+    "ok": true
+  },
+  {
+    "check": "kpi_rows_compared",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_energy_kwh_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_avg_demand_kw_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_peak_demand_kw_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_load_factor_pct_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_baseload_kw_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_night_share_pct_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_weekend_share_pct_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_reliable_pct_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  },
+  {
+    "check": "kpi_logged_issue_pct_values_identical",
+    "expected": 396,
+    "actual": 396,
+    "ok": true
+  }
+]

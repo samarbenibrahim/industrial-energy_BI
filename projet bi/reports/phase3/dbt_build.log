@@ -1,0 +1,59 @@
+[0m18:30:45  Running with dbt=1.9.11
+[0m18:30:45  This version of dbt is deprecated and no longer receives regular patches, including for known bugs. We recommend upgrading to a newer supported version of dbt: https://docs.getdbt.com/docs/dbt-versions
+[0m18:30:51  Registered adapter: duckdb=1.9.6
+[0m18:30:56  Unable to do partial parsing because config vars, config profile, or config target have changed
+[0m18:30:56  Unable to do partial parsing because profile has changed
+[0m18:30:56  Unable to do partial parsing because a project dependency has been added
+[0m18:30:56  Unable to do partial parsing because a project config has changed
+[0m18:31:18  Found 7 models, 13 data tests, 1 seed, 3 sources, 485 macros
+[0m18:31:18  
+[0m18:31:18  Concurrency: 4 threads (target='duckdb')
+[0m18:31:18  
+[0m18:31:33  1 of 21 START sql table model cleaned.cln_energy_measurements .................. [RUN]
+[0m18:31:33  2 of 21 START sql table model cleaned.cln_meter_quality_log .................... [RUN]
+[0m18:31:33  3 of 21 START seed file cleaned.asset_type_classification ...................... [RUN]
+[0m18:31:37  2 of 21 OK created sql table model cleaned.cln_meter_quality_log ............... [[32mOK[0m in 3.12s]
+[0m18:31:37  4 of 21 START test not_null_cln_meter_quality_log_issue_start_utc .............. [RUN]
+[0m18:31:39  3 of 21 OK loaded seed file cleaned.asset_type_classification .................. [[32mINSERT 15[0m in 5.57s]
+[0m18:31:39  5 of 21 START sql table model cleaned.cln_assets ............................... [RUN]
+[0m18:31:42  4 of 21 PASS not_null_cln_meter_quality_log_issue_start_utc .................... [[32mPASS[0m in 5.53s]
+[0m18:31:43  5 of 21 OK created sql table model cleaned.cln_assets .......................... [[32mOK[0m in 3.54s]
+[0m18:31:43  7 of 21 START test not_null_cln_assets_meter_role .............................. [RUN]
+[0m18:31:43  8 of 21 START test unique_cln_assets_asset_id .................................. [RUN]
+[0m18:31:43  6 of 21 START test not_null_cln_assets_asset_id ................................ [RUN]
+[0m18:31:48  8 of 21 PASS unique_cln_assets_asset_id ........................................ [[32mPASS[0m in 5.25s]
+[0m18:31:48  7 of 21 PASS not_null_cln_assets_meter_role .................................... [[32mPASS[0m in 5.40s]
+[0m18:31:48  6 of 21 PASS not_null_cln_assets_asset_id ...................................... [[32mPASS[0m in 5.49s]
+[0m18:31:48  9 of 21 START sql table model business_ready.dim_asset ......................... [RUN]
+[0m18:31:49  9 of 21 OK created sql table model business_ready.dim_asset .................... [[32mOK[0m in 0.73s]
+[0m18:35:30  1 of 21 OK created sql table model cleaned.cln_energy_measurements ............. [[32mOK[0m in 236.42s]
+[0m18:35:31  12 of 21 START test not_null_cln_energy_measurements_asset_id .................. [RUN]
+[0m18:35:31  10 of 21 START test accepted_values_cln_energy_measurements_phase__L1__L2__L3__ALL  [RUN]
+[0m18:35:31  11 of 21 START test no_duplicate_measurements .................................. [RUN]
+[0m18:35:31  13 of 21 START test not_null_cln_energy_measurements_energy_kwh_15m ............ [RUN]
+[0m18:35:36  12 of 21 PASS not_null_cln_energy_measurements_asset_id ........................ [[32mPASS[0m in 4.84s]
+[0m18:35:36  13 of 21 PASS not_null_cln_energy_measurements_energy_kwh_15m .................. [[32mPASS[0m in 4.97s]
+[0m18:35:36  14 of 21 START test relationships_cln_energy_measurements_asset_id__asset_id__ref_cln_assets_  [RUN]
+[0m18:35:36  10 of 21 PASS accepted_values_cln_energy_measurements_phase__L1__L2__L3__ALL ... [[32mPASS[0m in 5.23s]
+[0m18:35:36  11 of 21 PASS no_duplicate_measurements ........................................ [[32mPASS[0m in 5.45s]
+[0m18:35:37  14 of 21 PASS relationships_cln_energy_measurements_asset_id__asset_id__ref_cln_assets_  [[32mPASS[0m in 0.90s]
+[0m18:35:37  15 of 21 START sql table model business_ready.fct_energy_15m ................... [RUN]
+[0m18:35:42  15 of 21 OK created sql table model business_ready.fct_energy_15m .............. [[32mOK[0m in 5.58s]
+[0m18:35:42  16 of 21 START sql table model business_ready.kpi_asset_monthly ................ [RUN]
+[0m18:35:42  17 of 21 START sql table model business_ready.kpi_site_monthly ................. [RUN]
+[0m18:35:43  17 of 21 OK created sql table model business_ready.kpi_site_monthly ............ [[32mOK[0m in 0.86s]
+[0m18:35:43  18 of 21 START test not_null_kpi_site_monthly_month_utc ........................ [RUN]
+[0m18:35:43  19 of 21 START test unique_kpi_site_monthly_month_utc .......................... [RUN]
+[0m18:35:45  16 of 21 OK created sql table model business_ready.kpi_asset_monthly ........... [[32mOK[0m in 2.02s]
+[0m18:35:45  21 of 21 START test not_null_kpi_asset_monthly_energy_kwh ...................... [RUN]
+[0m18:35:45  20 of 21 START test energy_reconciles_across_layers ............................ [RUN]
+[0m18:35:45  18 of 21 PASS not_null_kpi_site_monthly_month_utc .............................. [[32mPASS[0m in 1.44s]
+[0m18:35:45  19 of 21 PASS unique_kpi_site_monthly_month_utc ................................ [[32mPASS[0m in 1.31s]
+[0m18:35:45  21 of 21 PASS not_null_kpi_asset_monthly_energy_kwh ............................ [[32mPASS[0m in 0.42s]
+[0m18:35:45  20 of 21 PASS energy_reconciles_across_layers .................................. [[32mPASS[0m in 0.53s]
+[0m18:35:46  
+[0m18:35:46  Finished running 1 seed, 7 table models, 13 data tests in 0 hours 4 minutes and 27.94 seconds (267.94s).
+[0m18:35:55  
+[0m18:35:55  [32mCompleted successfully[0m
+[0m18:35:55  
+[0m18:35:55  Done. PASS=21 WARN=0 ERROR=0 SKIP=0 TOTAL=21

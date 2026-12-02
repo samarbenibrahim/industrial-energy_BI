@@ -1,0 +1,5 @@
+meter_role,assets,energy_kwh
+end_use_load,38,1331455.755
+grid_import,1,1228639.046
+distribution_board,3,398187.542
+pv_generation,1,288.862

@@ -1,0 +1,32 @@
+# CI/CD GitHub Actions : à chaque push, on teste le projet ; sur main, on déploie dbt sur Snowflake.
+name: ci
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      # Le dataset (168 Mo) doit être présent dans data/raw/dataset (Git LFS ou téléchargement Zenodo)
+      - run: python -m pytest -v                                    # tests de la phase 6
+      - run: cd dbt/industrial_energy && dbt parse --profiles-dir . --target snowflake   # SQL Snowflake valide
+      - run: cp .env.example .env && docker compose config --quiet  # docker-compose valide
+
+  deploy-snowflake:
+    if: github.ref == 'refs/heads/main'
+    needs: tests
+    runs-on: ubuntu-latest
+    env:                       # identifiants stockés dans les "secrets" du dépôt GitHub
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_ROLE: ENERGY_PIPELINE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install dbt-core~=1.9.0 dbt-snowflake~=1.9.0
+      - run: cd dbt/industrial_energy && dbt build --profiles-dir . --target snowflake

@@ -1,0 +1,10 @@
+contrôle,lignes en erreur
+"Doublons sur (AssetId, Phase, window_start_utc)",0
+"Phase hors {L1, L2, L3, ALL}",0
+Énergie négative,0
+Demand_kW différent de 4 × Energy,0
+"Secondes observées hors [0, 900]",0
+IsReliableWindow différent de (SecondsReliable >= 720),0
+AvgPower NULL alors que SecondsReliable > 0,0
+Équipement absent de AssetList,0
+Fenêtres où ALL ≠ L1 + L2 + L3 (énergie),0

@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+logs/
+airflow/logs/
+data/processed/*
+!data/processed/.gitkeep
+# Artefacts locaux du pipeline (régénérables : python -m pipeline.run_local)
+data/local_postgres/
+data/lake/
+data/warehouse/
+data/scratch*
+dbt/industrial_energy/target/
+dbt/industrial_energy/logs/
+dbt/industrial_energy/dbt_packages/
+reports/*.log

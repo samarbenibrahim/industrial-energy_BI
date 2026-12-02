@@ -1,0 +1,18 @@
+# Projet dbt : RAW (source) -> CLEANED (nettoyé) -> BUSINESS_READY (faits + KPI)
+name: industrial_energy
+version: '3.0.0'
+config-version: 2
+profile: industrial_energy
+
+models:
+  industrial_energy:
+    cleaned:
+      +schema: cleaned
+      +materialized: table
+    business_ready:
+      +schema: business_ready
+      +materialized: table
+
+seeds:
+  industrial_energy:
+    +schema: cleaned

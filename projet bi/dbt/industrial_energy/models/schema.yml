@@ -1,0 +1,31 @@
+# Tests de qualité exécutés par "dbt build" (phase 6)
+version: 2
+models:
+  # --- CLEANED ---
+  - name: cln_assets
+    columns:
+      - name: asset_id
+        tests: [unique, not_null]
+      - name: meter_role            # chaque type d'équipement doit avoir un rôle (seed)
+        tests: [not_null]
+  - name: cln_energy_measurements
+    columns:
+      - name: phase
+        tests: [{accepted_values: {values: [L1, L2, L3, ALL]}}]
+      - name: asset_id
+        tests: [not_null, {relationships: {to: ref('cln_assets'), field: asset_id}}]
+      - name: energy_kwh_15m
+        tests: [not_null]
+  - name: cln_meter_quality_log
+    columns:
+      - name: issue_start_utc
+        tests: [not_null]
+  # --- BUSINESS READY ---
+  - name: kpi_asset_monthly
+    columns:
+      - name: energy_kwh
+        tests: [not_null]
+  - name: kpi_site_monthly
+    columns:
+      - name: month_utc
+        tests: [unique, not_null]
